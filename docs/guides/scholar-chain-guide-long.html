@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scholar Chain: project guide (full)</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F5F7; --surface:#FFFFFF; --soft:#E6EDF1; --ink:#13202A; --muted:#495A66; --line:#CFD9E0;
+  --accent:#1B6B58; --accent-soft:#DAEFE8;
+  --ok:#1B7A4B; --bad:#B23A48; --warn:#8F5C0C;
+  --warn-soft:#FBF0D9; --bad-soft:#F8E3E6;
+  --student:#2A5FD6; --college:#0F7A6B; --univ:#7648BE; --govt:#8F5C0C; --auditor:#B23A48;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-head:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F171D; --surface:#16222B; --soft:#1C2A34; --ink:#E4ECF1; --muted:#9FB0BC; --line:#2B3B47;
+    --accent:#4FC0A4; --accent-soft:#16352F;
+    --ok:#6FD3A0; --bad:#F0808F; --warn:#E2B15A;
+    --warn-soft:#3A2F16; --bad-soft:#3D1F25;
+    --student:#7CA3FF; --college:#4FC9B8; --univ:#B79AF0; --govt:#E2B15A; --auditor:#F0808F;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F171D; --surface:#16222B; --soft:#1C2A34; --ink:#E4ECF1; --muted:#9FB0BC; --line:#2B3B47;
+  --accent:#4FC0A4; --accent-soft:#16352F;
+  --ok:#6FD3A0; --bad:#F0808F; --warn:#E2B15A;
+  --warn-soft:#3A2F16; --bad-soft:#3D1F25;
+  --student:#7CA3FF; --college:#4FC9B8; --univ:#B79AF0; --govt:#E2B15A; --auditor:#F0808F;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{background:var(--bg);scroll-padding-top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--font-body)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+.shell{display:grid;grid-template-columns:minmax(0,1fr);max-width:1260px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+@media (min-width:1000px){.shell{grid-template-columns:230px minmax(0,1fr);gap:3rem}}
+
+.toc{padding:1.2rem 0;font-size:.95rem}
+.toc summary{cursor:pointer;font-family:var(--font-head);font-weight:700;font-size:1.05rem;padding:.3rem 0}
+.toc ul{list-style:none;margin:.4rem 0 0;padding:0;border-left:2px solid var(--line)}
+.toc li a{display:block;padding:.28rem .8rem;text-decoration:none;color:var(--muted)}
+.toc li a:hover{color:var(--ink);background:var(--soft)}
+@media (min-width:1000px){
+  .toc{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:calc(100vh - env(safe-area-inset-top,0px));overflow-y:auto;padding-top:2.4rem}
+}
+
+main{padding:1.5rem 0 5rem;min-width:0}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(2.2rem,5.5vw,3.5rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:clamp(1.6rem,3.4vw,2.1rem);font-weight:700;margin-bottom:1rem}
+h3{font-size:1.25rem;font-weight:700;margin:1.8rem 0 .5rem}
+h4{font-size:1.02rem;font-weight:700;margin:1.2rem 0 .3rem}
+p{margin:.7rem 0;max-width:72ch}
+ul,ol{max-width:72ch;padding-left:1.3rem}
+li{margin:.3rem 0}
+section{padding-top:2.8rem;margin-top:2.6rem;border-top:1px solid var(--line)}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--soft);padding:.08em .35em;border-radius:3px}
+pre{font-family:var(--font-mono);font-size:.84rem;line-height:1.5;background:var(--soft);padding:1rem;overflow-x:auto;border-radius:6px;border:1px solid var(--line)}
+pre code{background:none;padding:0}
+
+.lead{font-size:1.25rem;max-width:60ch;color:var(--muted);margin:1rem 0 1.4rem}
+.hero-links{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin:1.2rem 0 2rem;font-size:.98rem}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-top:4px solid var(--accent);background-color:var(--surface);background-image:repeating-linear-gradient(to bottom,transparent 0 27px,color-mix(in srgb,var(--accent) 16%,transparent) 27px 28px)}
+.ledger .cell{padding:.85rem .9rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.ledger .cell b{display:block;font-family:var(--font-head);font-size:1.15rem}
+.ledger .cell span{display:block;color:var(--muted);font-size:.9rem;line-height:1.35;margin-top:.15rem}
+
+.callout{border-left:4px solid var(--accent);background:var(--accent-soft);padding:.8rem 1.1rem;border-radius:0 6px 6px 0;margin:1.3rem 0;max-width:76ch}
+.callout p{margin:.4rem 0}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout.bad{border-color:var(--bad);background:var(--bad-soft)}
+.callout strong:first-child{font-family:var(--font-head)}
+
+.wide{overflow-x:auto;margin:1.1rem 0;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.wide table{border-collapse:collapse;width:100%;min-width:640px;font-size:.94rem}
+.wide.big table{min-width:900px}
+th,td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-family:var(--font-head);font-weight:700;font-size:.92rem}
+tr:last-child td{border-bottom:none}
+td.grp{background:var(--accent-soft);font-family:var(--font-head);font-weight:700}
+
+.cols{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));max-width:920px}
+.cols h4{margin-top:0}
+
+.gloss{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:.6rem 0 1.4rem;max-width:860px}
+.gloss dt{font-family:var(--font-head);font-weight:700;padding-top:.7rem}
+.gloss dd{margin:0;padding-bottom:.7rem;border-bottom:1px solid var(--line);color:var(--ink)}
+@media (min-width:720px){
+  .gloss{grid-template-columns:200px minmax(0,1fr);column-gap:1.5rem}
+  .gloss dt{padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .gloss dd{padding:.7rem 0}
+}
+
+.tag{display:inline-block;font-size:.78rem;line-height:1.5;padding:0 .55rem;border-radius:99px;border:1px solid var(--line);background:var(--soft);color:var(--muted);vertical-align:middle;white-space:nowrap}
+.tag.human{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:700}
+.tag.on{border-color:var(--accent);color:var(--accent)}
+
+.steps{list-style:none;counter-reset:s;margin:1.2rem 0;padding:0 0 0 0;max-width:820px}
+.steps li{position:relative;margin:0;padding:0 0 1.5rem 3.3rem;border-left:2px solid var(--line);margin-left:1.1rem}
+.steps li:not(.sep){counter-increment:s}
+.steps li:not(.sep)::before{content:counter(s);position:absolute;left:-1.1rem;top:-.1rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--surface);border:2px solid var(--accent);color:var(--accent);font-family:var(--font-head);font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.steps li.sep{padding:.2rem 0 1.1rem 1.4rem;font-family:var(--font-head);font-weight:700;font-size:1.05rem;color:var(--muted)}
+.steps h4{margin:0 0 .25rem}
+.steps p{margin:.25rem 0}
+.steps .meta{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0 .4rem}
+
+.role{--role:var(--student);border-left:5px solid var(--role);padding:.1rem 0 .1rem 1.1rem;margin:1.8rem 0;max-width:900px}
+.role h3{margin:0 0 .2rem;color:var(--role)}
+.role .cols{margin-top:.6rem}
+.role ul{margin:.2rem 0}
+.r-student{--role:var(--student)}.r-college{--role:var(--college)}.r-univ{--role:var(--univ)}.r-govt{--role:var(--govt)}.r-auditor{--role:var(--auditor)}
+
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0}
+.flow span{padding:.25rem .8rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:.92rem}
+.flow .sep{border:none;background:none;padding:0;color:var(--muted)}
+.flow .good{border-color:var(--ok);color:var(--ok)}
+.flow .stop{border-color:var(--bad);color:var(--bad)}
+.flow .mid{border-color:var(--warn);color:var(--warn)}
+
+/* wireframes */
+.wire{--role:var(--student);border:1px solid var(--line);border-top:5px solid var(--role);border-radius:6px;background:var(--surface);margin:1rem 0 .4rem;overflow:hidden;max-width:920px}
+.wire-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;padding:.5rem .9rem;background:var(--soft);border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.wire-head strong{color:var(--role)}
+.wire-body{display:grid;grid-template-columns:150px minmax(0,1fr)}
+@media (max-width:640px){.wire-body{grid-template-columns:minmax(0,1fr)}.wire-side{flex-direction:row!important;flex-wrap:wrap;border-right:none!important;border-bottom:1px solid var(--line)}}
+.wire-side{border-right:1px solid var(--line);padding:.7rem;font-size:.85rem;display:flex;flex-direction:column;gap:.25rem}
+.wire-side span{padding:.25rem .55rem;border-radius:4px;color:var(--muted)}
+.wire-side span.on{background:color-mix(in srgb,var(--role) 15%,var(--surface));color:var(--role);font-weight:700}
+.wire-main{padding:.8rem;font-size:.86rem;display:grid;gap:.7rem;align-content:start}
+.w-panel{border:1px dashed var(--line);border-radius:4px;padding:.55rem .7rem}
+.w-panel>strong{display:block;margin-bottom:.2rem}
+.w-row{display:flex;flex-wrap:wrap;gap:.3rem .7rem;align-items:center;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--soft)}
+.w-row:last-child{border-bottom:none}
+.w-btn{display:inline-block;border:1px solid var(--role);color:var(--role);border-radius:4px;padding:.12rem .65rem;font-size:.8rem;font-weight:700;white-space:nowrap}
+.w-btn.fill{background:var(--role);color:var(--surface)}
+.w-btn.off{opacity:.45}
+.w-input{display:block;border:1px solid var(--line);border-radius:4px;padding:.3rem .5rem;color:var(--muted);font-size:.82rem;margin-top:.3rem}
+.chip{display:inline-block;font-size:.75rem;line-height:1.45;padding:0 .5rem;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.chip.ok{color:var(--ok)}.chip.bad{color:var(--bad)}.chip.warn{color:var(--warn)}.chip.none{color:var(--muted)}
+.w-track{display:flex;flex-wrap:wrap;gap:.3rem;font-size:.78rem}
+.w-track span{padding:.1rem .55rem;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.w-track span.done{border-color:var(--ok);color:var(--ok)}
+.w-track span.now{border-color:var(--role);color:var(--role);font-weight:700}
+.w-note{color:var(--muted);font-size:.8rem}
+.pages{font-size:.95rem;max-width:920px;margin:.4rem 0 1.8rem}
+
+.diagram{width:100%;height:auto;display:block}
+.diagram text{fill:var(--ink);font-family:var(--font-body);font-size:15px}
+.diagram .h{font-family:var(--font-head);font-weight:700;font-size:16px}
+.diagram .sub{fill:var(--muted);font-size:13px}
+.diagram .box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.diagram .zone{fill:var(--soft);stroke:var(--line);stroke-width:1.5}
+.diagram .chain{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.diagram .arrow{stroke:var(--muted);stroke-width:1.6;fill:none;marker-end:url(#arr)}
+.diagram .arrow2{stroke:var(--muted);stroke-width:1.6;fill:none;marker-end:url(#arr);marker-start:url(#arr)}
+
+.check{list-style:none;padding-left:0}
+.check li{padding-left:1.7rem;position:relative}
+.check li::before{content:"\2610";position:absolute;left:0;color:var(--accent);font-size:1.1rem;line-height:1.5}
+.small{font-size:.92rem;color:var(--muted)}
+footer{margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<details class="toc" id="toc" open>
+  <summary>Contents</summary>
+  <ul>
+    <li><a href="#idea">The idea</a></li>
+    <li><a href="#words">Words you will hear</a></li>
+    <li><a href="#picture">The big picture</a></li>
+    <li><a href="#roles">The five roles</a></li>
+    <li><a href="#workflow">Step-by-step workflow</a></li>
+    <li><a href="#problems">When something goes wrong</a></li>
+    <li><a href="#screens">What each dashboard looks like</a></li>
+    <li><a href="#stack">Tech stack</a></li>
+    <li><a href="#data">What is stored where</a></li>
+    <li><a href="#team">Splitting the work</a></li>
+    <li><a href="#start">Start here</a></li>
+    <li><a href="#build">Steps to build it</a></li>
+    <li><a href="#demo">Demo and finish line</a></li>
+    <li><a href="#careful">Say these carefully</a></li>
+  </ul>
+</details>
+
+<main>
+<header>
+  <h1>Scholar Chain project guide</h1>
+  <p class="lead">How the system works, who does what, what to build it with, and how four people can build it without stepping on each other.</p>
+  <div class="ledger" role="group" aria-label="One application from start to finish">
+    <div class="cell"><b>Upload</b><span>Student adds documents</span></div>
+    <div class="cell"><b>Check</b><span>OCR and tamper checks, automatic</span></div>
+    <div class="cell"><b>Store</b><span>Files to IPFS, fingerprints to the blockchain</span></div>
+    <div class="cell"><b>Confirm</b><span>College, University and Government officers</span></div>
+    <div class="cell"><b>Rules</b><span>Smart contract, automatic</span></div>
+    <div class="cell"><b>Release</b><span>Government, unless the Auditor put a hold</span></div>
+  </div>
+  <div class="hero-links">
+    <a href="#words">New to blockchain? Read the plain-language word list</a>
+    <a href="#start">Ready to build? Go to Start here</a>
+  </div>
+  <p class="small">Read the sections in order the first time. Sections up to "Step-by-step workflow" explain the system, the next ones show the screens and tools, and the last ones are your plan.</p>
+</header>
+
+<!-- ============ IDEA ============ -->
+<section id="idea">
+  <h2>The idea</h2>
+  <p>Most scholarship portals keep everything in one database. Whoever has admin access to it can quietly change an amount or a student's status, and nobody can prove it happened. Staff can also favour some students when they check eligibility by hand.</p>
+  <p>Scholar Chain moves the important records to a blockchain shared by four organizations: Government, University, College and Auditor. Each of them runs its own copy. Eligibility rules run as code (a smart contract), so the same rules apply to everyone. Every action is a signed entry, and old entries are never erased, so any change is visible.</p>
+
+  <div class="wide"><table>
+    <thead><tr><th>Problem today</th><th>What Scholar Chain does about it</th></tr></thead>
+    <tbody>
+      <tr><td>One central database, one point of failure</td><td>Four organizations each hold a full copy of the records.</td></tr>
+      <tr><td>An admin can silently edit or delete a record</td><td>Nothing is edited. A change is a new signed entry, and the old entry stays in the history.</td></tr>
+      <tr><td>Human bias when checking eligibility</td><td>The smart contract applies the rules. People only confirm facts (is this student enrolled, are these marks right).</td></tr>
+      <tr><td>Fake or edited documents</td><td>AI checks flag suspicious files, and each file's fingerprint is stored so any later change is detectable.</td></tr>
+      <tr><td>Hard to audit</td><td>An Auditor role, plus a full history that anyone with access can read.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout warn">
+    <strong>What this system cannot do</strong>
+    <p>A blockchain does not know whether a document was true when it was uploaded. It only stops changes <em>after</em> that. A forged certificate uploaded on day one stays forged on the chain. That is why the project also has AI checks, human confirmations from the issuing organizations, and an Auditor.</p>
+  </div>
+</section>
+
+<!-- ============ WORDS ============ -->
+<section id="words">
+  <h2>Words you will hear</h2>
+  <p>Come back to this list whenever a word is unclear. Each entry is written in everyday language first.</p>
+
+  <h3>Blockchain words</h3>
+  <dl class="gloss">
+    <dt>Blockchain</dt><dd>A record book kept by many computers at the same time. New entries are added at the end. Changing an old entry without everyone noticing is practically impossible.</dd>
+    <dt>Ledger</dt><dd>The record book itself: the full list of everything that has happened. Think of a bank passbook that only allows new lines and never lets you erase old ones.</dd>
+    <dt>Transaction</dt><dd>One action that gets recorded, such as "College confirmed application 17". Every transaction is signed by whoever sent it.</dd>
+    <dt>Block</dt><dd>A bundle of transactions recorded during a short window (a few seconds) and sealed together. A block holds transactions from many different students and officers, not one person's records.</dd>
+    <dt>Hash (fingerprint)</dt><dd>A short code calculated from data. The same data always gives the same code. Change one letter and the code becomes completely different. You cannot rebuild the data from the code.</dd>
+    <dt>Chain</dt><dd>Each block contains the hash of the block before it. If someone edits an old block, its hash changes, every later link breaks, and everyone else's copy exposes the difference. New corrections are always new entries, never edits.</dd>
+    <dt>Immutable</dt><dd>Cannot be changed after it is recorded. Mistakes are fixed by adding a new entry that says "correction", and the old entry stays visible.</dd>
+    <dt>Node</dt><dd>One computer running the blockchain software and holding a full copy of the ledger. We have four: Government, University, College and Auditor. Students do not run nodes. They use the website.</dd>
+    <dt>Validator</dt><dd>A node that is allowed to sign new blocks. All four of ours are validators.</dd>
+    <dt>Permissioned</dt><dd>Only approved organizations can run nodes. Open networks let anyone join, ours does not.</dd>
+    <dt>Consensus</dt><dd>The way the nodes agree on which block comes next.</dd>
+    <dt>Proof of Authority (PoA)</dt><dd>A consensus style where known, approved organizations sign the blocks. There is no mining and no heavy computing. With our setup (called QBFT), at least 3 of the 4 nodes must sign each block, so the network keeps working even if one node is offline or dishonest.</dd>
+    <dt>Finality</dt><dd>Once a block is agreed, it is final. It cannot be rolled back.</dd>
+    <dt>Smart contract</dt><dd>A small program stored on the blockchain. Everyone runs the same code and gets the same result. Ours holds the roles, the eligibility rules, the statuses and the history. After it is deployed, nobody can quietly change its rules.</dd>
+    <dt>Deploy</dt><dd>Putting the smart contract onto the blockchain so it can be used.</dd>
+    <dt>On-chain / off-chain</dt><dd>On-chain means stored in the blockchain. Off-chain means stored somewhere else, such as IPFS or a normal database.</dd>
+    <dt>Key pair</dt><dd>A secret private key and a public address made from it. The private key signs actions. The address says who signed. Never share private keys or put them in Git.</dd>
+    <dt>Digital signature</dt><dd>Proof that an action was made by the holder of a certain key and was not changed on the way.</dd>
+    <dt>Event</dt><dd>A log line the contract writes when something important happens, such as "funds released". The website reads events to build timelines.</dd>
+  </dl>
+
+  <h3>Files and AI words</h3>
+  <dl class="gloss">
+    <dt>IPFS</dt><dd>Short for InterPlanetary File System. A place to store files where a file's address comes from its content, not from where it is kept.</dd>
+    <dt>CID</dt><dd>Short for Content Identifier. The address IPFS gives a file, and effectively its fingerprint. The same file always gets the same CID. Change one byte and the CID changes. Each file gets its own CID.</dd>
+    <dt>Pinning</dt><dd>Telling an IPFS node to keep a file. Files that are not pinned may be cleaned up.</dd>
+    <dt>OCR</dt><dd>Short for Optical Character Recognition. Software that reads the text in a photo or scanned page and turns it into normal text, so we can pick out income, attendance and marks.</dd>
+    <dt>Metadata</dt><dd>Hidden details inside a file, such as which program created or last saved it, and when. A certificate saved by an image editor is suspicious.</dd>
+    <dt>Error Level Analysis (ELA)</dt><dd>A check for JPEG images. Parts that were pasted or edited are often saved at a different quality from the rest and show up as brighter patches.</dd>
+    <dt>Anomaly detection</dt><dd>Finding data that looks unusual compared to the rest, for example a very low income with a very high-end address. It flags cases for a human to look at. It does not decide.</dd>
+    <dt>Model / training</dt><dd>A model is a program that learned patterns from examples. Training is the learning step. OCR needs no training from us. Simple checks need none. Only the optional image-tamper model does.</dd>
+  </dl>
+
+  <h3>Software words</h3>
+  <dl class="gloss">
+    <dt>Frontend / backend</dt><dd>The frontend is the website people see. The backend is the server behind it that checks logins, runs AI, and talks to the blockchain and IPFS.</dd>
+    <dt>API</dt><dd>The menu of requests the backend accepts, such as "list my applications". The frontend calls the API.</dd>
+    <dt>JWT</dt><dd>A signed login token the backend hands out after login. It says who you are and what your role is, so you do not need to log in on every click.</dd>
+    <dt>Role-based access</dt><dd>What you can do depends on your role. A College officer can confirm attendance. A student cannot.</dd>
+    <dt>ABI</dt><dd>The list of a contract's functions and their inputs, written in a file. The backend uses it to call the contract.</dd>
+    <dt>Mock</dt><dd>A fake stand-in used until the real part is ready. It lets four people work at the same time without waiting for each other.</dd>
+    <dt>Docker and Docker Compose</dt><dd>Docker runs a program in a sealed box (a container) with everything it needs. Docker Compose starts many containers together with one command. We need it because we run four blockchain nodes, IPFS and a database at once, and all four of you need identical setups.</dd>
+    <dt>DBT</dt><dd>Direct Benefit Transfer. A government scheme that sends money straight to a person's bank account.</dd>
+  </dl>
+</section>
+
+<!-- ============ PICTURE ============ -->
+<section id="picture">
+  <h2>The big picture</h2>
+  <p>The website talks only to the backend. The backend does the heavy work and talks to the blockchain and to IPFS. This is what runs where.</p>
+
+  <div class="wide big">
+  <svg class="diagram" viewBox="0 0 900 430" role="img" aria-labelledby="dgt dgd" style="min-width:760px">
+    <title id="dgt">System overview</title>
+    <desc id="dgd">The browser talks to the backend. The backend has login, AI checks, a chain client, a file handler and a database. The chain client sends transactions to the blockchain network with four nodes and a smart contract. The file handler stores encrypted files in IPFS.</desc>
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+    </defs>
+
+    <rect class="box" x="20" y="150" width="190" height="110" rx="6"/>
+    <text class="h" x="40" y="188">Browser</text>
+    <text x="40" y="211">React web app</text>
+    <text class="sub" x="40" y="234">5 role dashboards</text>
+
+    <path class="arrow2" d="M212 205 L273 205"/>
+    <text class="sub" x="242" y="194" text-anchor="middle">API</text>
+
+    <rect class="zone" x="275" y="20" width="260" height="380" rx="6"/>
+    <text class="h" x="295" y="50">Backend (FastAPI)</text>
+    <rect class="box" x="295" y="65" width="220" height="52" rx="4"/>
+    <text x="307" y="88">Login and roles</text><text class="sub" x="307" y="106">JWT tokens</text>
+    <rect class="box" x="295" y="127" width="220" height="52" rx="4"/>
+    <text x="307" y="150">AI checks</text><text class="sub" x="307" y="168">OCR and tamper checks</text>
+    <rect class="box" x="295" y="189" width="220" height="52" rx="4"/>
+    <text x="307" y="212">Chain client</text><text class="sub" x="307" y="230">signs and sends transactions</text>
+    <rect class="box" x="295" y="251" width="220" height="52" rx="4"/>
+    <text x="307" y="274">File handler</text><text class="sub" x="307" y="292">encrypts, then stores in IPFS</text>
+    <rect class="box" x="295" y="313" width="220" height="52" rx="4"/>
+    <text x="307" y="336">Database</text><text class="sub" x="307" y="354">accounts, upload attempts</text>
+
+    <rect class="chain" x="610" y="20" width="270" height="215" rx="6"/>
+    <text class="h" x="628" y="50">Blockchain network</text>
+    <text class="sub" x="628" y="68">4 nodes, each holds a full copy</text>
+    <rect class="box" x="626" y="80" width="118" height="34" rx="4"/><text x="685" y="102" text-anchor="middle">Government</text>
+    <rect class="box" x="754" y="80" width="112" height="34" rx="4"/><text x="810" y="102" text-anchor="middle">University</text>
+    <rect class="box" x="626" y="124" width="118" height="34" rx="4"/><text x="685" y="146" text-anchor="middle">College</text>
+    <rect class="box" x="754" y="124" width="112" height="34" rx="4"/><text x="810" y="146" text-anchor="middle">Auditor</text>
+    <rect class="box" x="626" y="170" width="240" height="52" rx="4"/>
+    <text x="640" y="193">Smart contract</text><text class="sub" x="640" y="212">rules, roles, statuses, history</text>
+
+    <path class="arrow" d="M517 215 L608 215"/>
+    <text class="sub" x="562" y="204" text-anchor="middle">transactions</text>
+
+    <rect class="box" x="610" y="262" width="270" height="110" rx="6"/>
+    <text class="h" x="628" y="292">IPFS storage</text>
+    <text x="628" y="316">encrypted document files</text>
+    <text class="sub" x="628" y="338">each file has its own CID</text>
+    <text class="sub" x="628" y="356">only the CID goes on-chain</text>
+
+    <path class="arrow" d="M517 277 L608 277"/>
+    <text class="sub" x="562" y="266" text-anchor="middle">files</text>
+  </svg>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h4>On the blockchain</h4>
+      <ul>
+        <li>Roles: which address is College, University, Government, Auditor</li>
+        <li>Each application: student ID, status, the numbers the rules need (income, attendance %, marks %)</li>
+        <li>One CID per document</li>
+        <li>Who confirmed what, and when</li>
+        <li>Holds, releases and rule results</li>
+        <li>The virtual fund balance</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Off the blockchain</h4>
+      <ul>
+        <li>The document files themselves (in IPFS, encrypted)</li>
+        <li>Student names, emails and passwords (in the database, passwords hashed)</li>
+        <li>Every upload attempt, with its AI result</li>
+        <li>The AI models and OCR</li>
+        <li>A copy of chain data for fast screens</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Nodes are not the same as roles</strong>
+    <p>There are four nodes, one per organization. There are five roles, because Student is a role too. Students never touch a node. They log in to the website, and the backend sends their actions to the blockchain for them.</p>
+  </div>
+</section>
+
+<!-- ============ ROLES ============ -->
+<section id="roles">
+  <h2>The five roles</h2>
+  <p>A role decides what you see and what you are allowed to do. Each role is a person (human) using the website. Only the Student role is open to the public. The other four are staff accounts.</p>
+
+  <article class="role r-student">
+    <h3>Student</h3>
+    <p>Applies for a scholarship and tracks it.</p>
+    <div class="cols">
+      <div><h4>Can</h4><ul>
+        <li>Sign up and log in</li>
+        <li>Fill in the form and upload documents</li>
+        <li>See what OCR read and any AI warnings</li>
+        <li>Re-upload as many times as needed before submitting</li>
+        <li>Submit, then track status and history</li>
+        <li>Fix and resubmit if an officer sends it back</li>
+      </ul></div>
+      <div><h4>Cannot</h4><ul>
+        <li>Confirm or approve anything</li>
+        <li>See other students' applications</li>
+        <li>Change an application after submitting, except by resubmitting</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="role r-college">
+    <h3>College officer</h3>
+    <p>Confirms the student really studies here and the attendance is right.</p>
+    <div class="cols">
+      <div><h4>Can</h4><ul>
+        <li>See applications waiting for college confirmation</li>
+        <li>Open the documents and compare them with what the student typed</li>
+        <li>Confirm, or send back with a written reason</li>
+        <li>See their own past actions</li>
+      </ul></div>
+      <div><h4>Cannot</h4><ul>
+        <li>Confirm marks or income</li>
+        <li>Edit the application data</li>
+        <li>Release money</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="role r-univ">
+    <h3>University officer</h3>
+    <p>Confirms the marks are genuine.</p>
+    <div class="cols">
+      <div><h4>Can</h4><ul>
+        <li>See applications waiting for marks confirmation</li>
+        <li>Check the mark sheet against the values OCR read</li>
+        <li>Confirm, or send back with a reason</li>
+      </ul></div>
+      <div><h4>Cannot</h4><ul>
+        <li>Confirm attendance or income</li>
+        <li>Edit application data or release money</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="role r-govt">
+    <h3>Government officer</h3>
+    <p>Confirms the income certificate, then gives the final approval and releases the money. (Which organization confirms which document is our suggestion. Your team can change it in the first meeting.)</p>
+    <div class="cols">
+      <div><h4>Can</h4><ul>
+        <li>Confirm or send back the income certificate</li>
+        <li>See applications the contract marked Eligible</li>
+        <li>Approve and release funds, only when Eligible and not on hold</li>
+        <li>See the fund balance and payment history</li>
+        <li>Set the scheme rules (every change is recorded on the chain)</li>
+      </ul></div>
+      <div><h4>Cannot</h4><ul>
+        <li>Release money while an Auditor hold is active</li>
+        <li>Skip the College or University confirmation</li>
+        <li>Edit or delete records</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <article class="role r-auditor">
+    <h3>Auditor</h3>
+    <p>Watches everything and can stop suspicious cases. The Auditor never approves anything.</p>
+    <div class="cols">
+      <div><h4>Can</h4><ul>
+        <li>Read every application and its full history</li>
+        <li>See the list of flagged cases</li>
+        <li>Place a hold or clear a hold, always with a written reason</li>
+        <li>See the activity monitor (odd patterns among officers and uploads)</li>
+        <li>Check any file against the CID recorded on the chain</li>
+      </ul></div>
+      <div><h4>Cannot</h4><ul>
+        <li>Approve, reject, edit or release anything</li>
+        <li>Stop a payment that has already been released. They can only report it.</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <h3>Sign-up and login rules</h3>
+  <ul>
+    <li>Only students can sign up on the website. Nobody chooses a role while signing up.</li>
+    <li>The four staff accounts are created by your team with a setup script or an admin-only page. If anyone could pick "Government" in a sign-up form, anyone could approve scholarships.</li>
+    <li>All five roles use the same login page. The backend looks up the role and puts it in the login token (JWT). The frontend then shows that role's dashboard.</li>
+    <li>Both the backend and the smart contract check the role. Hiding a button in the website is not security, because someone can call the API or the contract directly.</li>
+    <li>At sign-up the backend creates a student ID. The blockchain stores this ID, not the student's name.</li>
+  </ul>
+  <div class="callout">
+    <strong>Who signs on the chain?</strong>
+    <p>Simple version (build this first): the backend holds one key per organization and signs a transaction after checking the person's login and role. The chain then shows "College node confirmed", so put the officer's ID inside every transaction so you can tell which person did it. Stronger version (future work): each officer signs with their own wallet.</p>
+  </div>
+</section>
+
+<!-- ============ WORKFLOW ============ -->
+<section id="workflow">
+  <h2>Step-by-step workflow</h2>
+  <p>Each step says who does it, whether a human is involved, and where it happens. Nothing goes on the blockchain until step 7.</p>
+
+  <ol class="steps">
+    <li class="sep">Before submitting (nothing is on the blockchain yet)</li>
+
+    <li>
+      <h4>Register and log in</h4>
+      <div class="meta"><span class="tag human">Human: Student</span><span class="tag">Off-chain</span></div>
+      <p>The student creates an account. The backend stores it in the database and gives them a student ID.</p>
+    </li>
+    <li>
+      <h4>Fill in details and upload documents</h4>
+      <div class="meta"><span class="tag human">Human: Student</span><span class="tag">Off-chain</span></div>
+      <p>Income certificate, mark sheet and attendance certificate. Every upload attempt is saved with its time and result.</p>
+    </li>
+    <li>
+      <h4>OCR reads the documents</h4>
+      <div class="meta"><span class="tag">Automatic</span><span class="tag">Off-chain</span></div>
+      <p>The system extracts income, attendance % and marks % and shows them to the student.</p>
+    </li>
+    <li>
+      <h4>Tamper checks run</h4>
+      <div class="meta"><span class="tag">Automatic</span><span class="tag">Off-chain</span></div>
+      <p>The result has two levels:</p>
+      <ul>
+        <li><strong>Fix and re-upload:</strong> unreadable, missing fields, totals that do not add up. The Submit button stays disabled, and the student can upload again.</li>
+        <li><strong>Suspicious:</strong> edited by an image editor, the same file already used by another student, or an unusual profile. The student can still submit, but the application will start On hold for the Auditor.</li>
+      </ul>
+      <p>Because students can retry, the saved list of attempts matters. If someone tried eight times, the Auditor can see it.</p>
+    </li>
+    <li>
+      <h4>Files are encrypted and stored in IPFS</h4>
+      <div class="meta"><span class="tag">Automatic</span><span class="tag">Off-chain</span></div>
+      <p>The backend encrypts each file, stores it in IPFS, and gets one CID per file back.</p>
+    </li>
+    <li>
+      <h4>Student checks the numbers and submits</h4>
+      <div class="meta"><span class="tag human">Human: Student</span></div>
+      <p>The student can correct wrongly-read numbers, then clicks Submit.</p>
+    </li>
+
+    <li class="sep">After submitting (on the blockchain)</li>
+
+    <li>
+      <h4>Submit transaction</h4>
+      <div class="meta"><span class="tag on">On-chain</span><span class="tag">Automatic</span></div>
+      <p>The contract records the student ID, the CIDs, the numbers and the status <em>Submitted</em>. If the AI flagged it, the contract sets <em>On hold</em> immediately.</p>
+    </li>
+    <li>
+      <h4>College confirms enrolment and attendance</h4>
+      <div class="meta"><span class="tag human">Human: College officer</span><span class="tag on">On-chain</span></div>
+      <p>The officer opens the documents, compares them with the numbers, and clicks Confirm or Send back with a reason.</p>
+    </li>
+    <li>
+      <h4>University confirms marks</h4>
+      <div class="meta"><span class="tag human">Human: University officer</span><span class="tag on">On-chain</span></div>
+      <p>Same idea, for the mark sheet.</p>
+    </li>
+    <li>
+      <h4>Government confirms the income certificate</h4>
+      <div class="meta"><span class="tag human">Human: Government officer</span><span class="tag on">On-chain</span></div>
+      <p>Steps 8, 9 and 10 can happen in any order, even at the same time. The contract waits until all three are in.</p>
+    </li>
+    <li>
+      <h4>The contract checks the rules</h4>
+      <div class="meta"><span class="tag on">On-chain</span><span class="tag">Automatic</span></div>
+      <p>This runs inside the transaction that brings the third confirmation. It checks income limit, minimum attendance, minimum marks, and that this student has not already received this scholarship. Pass: status <em>Eligible</em>. Fail: status <em>Rejected</em> with a reason code such as <code>INCOME_TOO_HIGH</code>. It uses the numbers that were submitted, which is why the officers confirm them first.</p>
+    </li>
+    <li>
+      <h4>The Auditor reviews flagged cases</h4>
+      <div class="meta"><span class="tag human">Human: Auditor</span><span class="tag on">On-chain</span></div>
+      <p>Only applications that are flagged or on hold need action. The Auditor reads the case and either clears the hold (with a reason) or leaves it. This can happen any time between submitting and the money release.</p>
+    </li>
+    <li>
+      <h4>Government approves and releases funds</h4>
+      <div class="meta"><span class="tag human">Human: Government officer</span><span class="tag on">On-chain</span></div>
+      <p>The contract only allows this when the status is Eligible and there is no active hold. It reduces the virtual fund balance, sets the status to <em>Disbursed</em>, and writes a "funds released" event.</p>
+    </li>
+    <li>
+      <h4>Anyone with access can read the history</h4>
+      <div class="meta"><span class="tag human">Human: any role</span><span class="tag on">Read only</span></div>
+      <p>Every step above appears in the application's history. Anyone can also drop a file into "Verify a file" to see if it matches the CID on record.</p>
+    </li>
+  </ol>
+
+  <div class="callout">
+    <strong>Running in the background</strong>
+    <p>The four validator nodes sign new blocks all the time. No human does this. Your officers' confirmations are transactions that land in the next block, usually within seconds. A confirmation does not create a block by itself.</p>
+  </div>
+
+  <h3>Where humans are involved</h3>
+  <div class="wide"><table>
+    <thead><tr><th>Step</th><th>Human?</th><th>Who</th></tr></thead>
+    <tbody>
+      <tr><td>Register, upload, review numbers, submit</td><td>Yes</td><td>Student</td></tr>
+      <tr><td>OCR, tamper checks, IPFS storage</td><td>No</td><td>Backend</td></tr>
+      <tr><td>Confirm enrolment and attendance</td><td>Yes</td><td>College officer</td></tr>
+      <tr><td>Confirm marks</td><td>Yes</td><td>University officer</td></tr>
+      <tr><td>Confirm income certificate</td><td>Yes</td><td>Government officer</td></tr>
+      <tr><td>Rule check</td><td>No</td><td>Smart contract</td></tr>
+      <tr><td>Review flagged cases, place or clear holds</td><td>Yes</td><td>Auditor</td></tr>
+      <tr><td>Final approval and release</td><td>Yes</td><td>Government officer (or automatic, if your team decides so)</td></tr>
+      <tr><td>Signing blocks</td><td>No</td><td>Validator nodes</td></tr>
+    </tbody>
+  </table></div>
+  <p>People never decide <em>who qualifies</em>. They confirm facts, and the contract decides. That is the honest version of "removes bias". A dishonest officer can still confirm a false fact, which is why the Auditor and the permanent history matter.</p>
+
+  <h3>When the Auditor can step in</h3>
+  <div class="wide"><table>
+    <thead><tr><th>Stage</th><th>Can the Auditor place a hold?</th></tr></thead>
+    <tbody>
+      <tr><td>Before submit</td><td>No. Nothing is on the chain, the student is only getting feedback.</td></tr>
+      <tr><td>After submit, while officers are confirming</td><td>Yes</td></tr>
+      <tr><td>After the rule check</td><td>Yes</td></tr>
+      <tr><td>Just before Government releases money</td><td>Yes. This is the last chance.</td></tr>
+      <tr><td>After money is released</td><td>No. Payments cannot be undone. They can report the case for investigation.</td></tr>
+    </tbody>
+  </table></div>
+  <p>A hold blocks only the final release. The officers can keep confirming while a case is held, and they can see the flag, so they may look more carefully.</p>
+
+  <h3>Money release: keep it virtual</h3>
+  <p>Do not connect real payments. That needs banks, approvals and real money. Instead, the contract keeps a virtual fund balance. On release it reduces the balance, marks the student as Disbursed, and writes an event with the amount, student ID and time. In your report, say that a real system would send that event to the bank's DBT system.</p>
+</section>
+
+<!-- ============ PROBLEMS ============ -->
+<section id="problems">
+  <h2>When something goes wrong</h2>
+  <p>Every application has a status that the student can see. These are the statuses to build.</p>
+
+  <div class="flow" aria-label="Normal path">
+    <span>Submitted</span><span class="sep">then</span><span class="mid">Confirmations coming in</span><span class="sep">then</span><span class="good">Eligible</span><span class="sep">then</span><span class="good">Disbursed</span>
+  </div>
+  <div class="flow" aria-label="Side exits">
+    <span class="stop">Needs correction</span><span class="stop">Rejected</span><span class="mid">On hold (a flag that can sit on top of any status before Disbursed)</span>
+  </div>
+
+  <div class="wide"><table>
+    <thead><tr><th>Status</th><th>What it means</th><th>What happens next</th></tr></thead>
+    <tbody>
+      <tr><td>Submitted</td><td>On the chain, waiting for confirmations</td><td>Officers confirm</td></tr>
+      <tr><td>Needs correction</td><td>An officer said the data does not match the documents</td><td>Student fixes and resubmits</td></tr>
+      <tr><td>Rejected</td><td>The rule check failed (for example <code>INCOME_TOO_HIGH</code>, <code>ATTENDANCE_LOW</code>, <code>MARKS_LOW</code>, <code>ALREADY_RECEIVED</code>)</td><td>Final for this application</td></tr>
+      <tr><td>Eligible</td><td>All three confirmations are in and every rule passed</td><td>Government approves and releases</td></tr>
+      <tr><td>On hold</td><td>Flagged by the AI at submit, or held by the Auditor</td><td>Money cannot be released until the Auditor clears it</td></tr>
+      <tr><td>Disbursed</td><td>Funds released</td><td>Nothing. It stays in the history forever.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Resubmitting</h3>
+  <p>When a student fixes and resubmits, that is a <em>new version</em> of the application. Earlier confirmations reset, and the earlier rejection or send-back stays in the history. Nothing is erased.</p>
+</section>
+
+<!-- ============ SCREENS ============ -->
+<section id="screens">
+  <h2>What each dashboard looks like</h2>
+  <p>It is one React app. After login, the app shows the screens for your role. The five dashboards share most parts: the top bar with name and role, the status timeline, the document viewer, and the history table. The sketches below are wireframes to show layout and content. The rupee amounts and limits are made-up examples.</p>
+
+  <h3>Student</h3>
+  <div class="wire r-student" role="img" aria-label="Wireframe of the student's new application screen with three uploaded documents and their check results">
+    <div class="wire-head"><strong>Student: new application</strong><span>Priya S. (student)</span></div>
+    <div class="wire-body">
+      <div class="wire-side"><span>My applications</span><span class="on">New application</span><span>Help</span></div>
+      <div class="wire-main">
+        <div class="w-panel">
+          <strong>Documents</strong>
+          <div class="w-row"><span>Income certificate: income_cert.pdf</span><span class="chip ok">Read OK: income ₹1,80,000</span><span class="w-btn">Replace</span></div>
+          <div class="w-row"><span>Mark sheet: marksheet.jpg</span><span class="chip bad">Total does not match subject marks</span><span class="w-btn">Replace</span></div>
+          <div class="w-row"><span>Attendance certificate</span><span class="chip warn">Checking…</span></div>
+        </div>
+        <div class="w-panel">
+          <strong>Values we read (edit if wrong)</strong>
+          <div class="w-row"><span>Income: ₹1,80,000</span><span>Attendance: 82%</span><span>Marks: 78%</span></div>
+        </div>
+        <div><span class="w-btn off">Submit application</span> <span class="w-note">Fix the red item to continue</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="wire r-student" role="img" aria-label="Wireframe of the student's application status timeline">
+    <div class="wire-head"><strong>Student: application A-0139</strong><span>Version 1</span></div>
+    <div class="wire-body">
+      <div class="wire-side"><span class="on">My applications</span><span>New application</span><span>Help</span></div>
+      <div class="wire-main">
+        <div class="w-track"><span class="done">Submitted</span><span class="done">College confirmed</span><span class="done">University confirmed</span><span class="now">Waiting: Government</span><span>Eligible</span><span>Paid</span></div>
+        <div class="w-panel"><strong>History</strong>
+          <div class="w-row"><span>Submitted by student</span><span class="w-note">Today, 10:02</span></div>
+          <div class="w-row"><span>Confirmed by College</span><span class="w-note">Today, 11:20</span></div>
+          <div class="w-row"><span>Confirmed by University</span><span class="w-note">Today, 14:45</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="pages"><strong>Pages:</strong> register, login, my applications, new application (upload, checks, submit), application detail with timeline and history, fix and resubmit.</p>
+
+  <h3>College officer</h3>
+  <div class="wire r-college" role="img" aria-label="Wireframe of a college officer confirming one application">
+    <div class="wire-head"><strong>College: confirm application A-0142</strong><span>Officer R. Nair (College)</span></div>
+    <div class="wire-body">
+      <div class="wire-side"><span class="on">Waiting (12)</span><span>Confirmed</span><span>Sent back</span><span>My activity</span></div>
+      <div class="wire-main">
+        <div class="w-panel"><strong>What the student entered vs what the document says</strong>
+          <div class="w-row"><span>Enrolled in this college</span><span>Yes / Yes</span><span class="chip ok">Match</span></div>
+          <div class="w-row"><span>Attendance</span><span>82% / 82%</span><span class="chip ok">Match</span></div>
+          <div class="w-row"><span>AI check</span><span>attendance.pdf</span><span class="chip ok">No warnings</span></div>
+        </div>
+        <div class="w-panel">
+          <span class="w-btn fill">Confirm</span> <span class="w-btn">Send back</span>
+          <span class="w-input">Reason (required when sending back)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="pages"><strong>Pages:</strong> queue of waiting applications, application detail with document viewer, confirmed and sent-back lists, my activity.</p>
+
+  <h3>University officer</h3>
+  <div class="wire r-univ" role="img" aria-label="Wireframe of the university officer's queue of applications waiting for marks confirmation">
+    <div class="wire-head"><strong>University: marks waiting for confirmation</strong><span>Officer T. Menon (University)</span></div>
+    <div class="wire-body">
+      <div class="wire-side"><span class="on">Waiting (8)</span><span>Confirmed</span><span>Sent back</span><span>My activity</span></div>
+      <div class="wire-main">
+        <div class="w-panel">
+          <div class="w-row"><span>A-0142</span><span>Marks read: 78%</span><span class="chip ok">Subjects add up</span><span class="w-btn">Open</span></div>
+          <div class="w-row"><span>A-0143</span><span>Marks read: 91%</span><span class="chip warn">Edited in image editor</span><span class="w-btn">Open</span></div>
+          <div class="w-row"><span>A-0147</span><span>Marks read: 64%</span><span class="chip ok">Subjects add up</span><span class="w-btn">Open</span></div>
+        </div>
+        <span class="w-note">Opening a row shows the mark sheet next to the numbers, with Confirm and Send back like the College screen.</span>
+      </div>
+    </div>
+  </div>
+  <p class="pages"><strong>Pages:</strong> same set as the College officer, with marks instead of attendance.</p>
+
+  <h3>Government officer</h3>
+  <div class="wire r-govt" role="img" aria-label="Wireframe of the government officer's approval screen with one application ready and one blocked by a hold">
+    <div class="wire-head"><strong>Government: ready for final approval</strong><span>Officer S. Iyer (Government)</span></div>
+    <div class="wire-body">
+      <div class="wire-side"><span>Verify income (5)</span><span class="on">Ready for approval (2)</span><span>Paid</span><span>Fund balance</span><span>Scheme rules</span></div>
+      <div class="wire-main">
+        <div class="w-panel">
+          <div class="w-row"><span>A-0139</span><span class="chip ok">Eligible, no hold</span><span class="w-btn fill">Approve and release ₹25,000</span></div>
+          <div class="w-row"><span>A-0141</span><span class="chip warn">On hold by Auditor</span><span class="w-btn off">Release blocked</span></div>
+        </div>
+        <div class="w-panel"><strong>Fund balance (virtual)</strong> ₹4,50,000</div>
+        <div class="w-panel"><strong>Rules in force (example values)</strong>
+          <span class="w-note">Income up to ₹2,50,000. Attendance at least 75%. Marks at least 60%. One payment per student per year.</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="pages"><strong>Pages:</strong> income queue with detail and confirm, ready-for-approval list, payment history, fund balance, scheme rules (view and change).</p>
+
+  <h3>Auditor</h3>
+  <div class="wire r-auditor" role="img" aria-label="Wireframe of the auditor's flagged cases list and the verify a file tool">
+    <div class="wire-head"><strong>Auditor: flagged cases</strong><span>Auditor K. Thomas</span></div>
+    <div class="wire-body">
+      <div class="wire-side"><span class="on">Flagged (3)</span><span>All applications</span><span>Activity monitor</span><span>Verify a file</span><span>History</span></div>
+      <div class="wire-main">
+        <div class="w-panel">
+          <div class="w-row"><span>A-0143: image editor found in file details</span><span class="chip warn">On hold</span><span class="w-btn">Clear hold</span></div>
+          <div class="w-row"><span>A-0150: same income certificate used by two students</span><span class="chip warn">On hold</span><span class="w-btn">Clear hold</span></div>
+          <div class="w-row"><span>A-0152: one officer confirmed 20 cases in one minute</span><span class="chip none">No hold</span><span class="w-btn">Place hold</span></div>
+          <span class="w-input">Reason (required for every hold or clear)</span>
+        </div>
+        <div class="w-panel"><strong>Verify a file</strong>
+          <div class="w-row"><span>income_cert.pdf</span><span class="chip ok">Matches the CID on record for A-0139</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="pages"><strong>Pages:</strong> flagged list with case detail and hold or clear, all applications (read only), activity monitor, verify a file, full history.</p>
+</section>
+
+<!-- ============ STACK ============ -->
+<section id="stack">
+  <h2>Tech stack</h2>
+  <p>One tool for each job. The middle column says what each tool is used to build. The last column says why it was picked.</p>
+
+  <div class="wide big"><table>
+    <thead><tr><th>Tool</th><th>Used to build</th><th>What it does here</th><th>Why this one</th></tr></thead>
+    <tbody>
+      <tr><td class="grp" colspan="4">Smart contract and blockchain network</td></tr>
+      <tr><td>Solidity</td><td>The smart contract</td><td>Roles, application records, statuses, rule check, holds, fund release, events.</td><td>Most widely used contract language, so the most tutorials and examples.</td></tr>
+      <tr><td>Hardhat</td><td>Building, testing and deploying the contract</td><td>Gives you a quick local chain on your laptop and lets you write tests in JavaScript or TypeScript.</td><td>The fastest way to test contract logic before setting up four nodes.</td></tr>
+      <tr><td>OpenZeppelin (AccessControl)</td><td>Role checks inside the contract</td><td>Ready-made code for "only the College can call this".</td><td>Well tested. Do not write security code from scratch.</td></tr>
+      <tr><td>Hyperledger Besu</td><td>The 4-node network</td><td>Each organization runs one Besu node. The nodes sign blocks with QBFT, a Proof of Authority style consensus.</td><td>Built for private networks, runs in Docker, and blocks are final once 3 of 4 nodes sign.</td></tr>
+
+      <tr><td class="grp" colspan="4">Files</td></tr>
+      <tr><td>IPFS (the Kubo program)</td><td>Document storage</td><td>Stores files and returns a CID per file. The CID goes on the chain.</td><td>Content-addressed, so any change to a file changes its CID. Easy to run in Docker.</td></tr>
+      <tr><td>Python <code>cryptography</code> library (AES)</td><td>File encryption</td><td>Encrypts each file before it goes into IPFS.</td><td>Anyone who has a CID could otherwise read the file. Do not store income certificates in the clear.</td></tr>
+
+      <tr><td class="grp" colspan="4">Backend</td></tr>
+      <tr><td>Python with FastAPI</td><td>The backend API</td><td>Login, roles, uploads, calls the AI checks, sends transactions, serves data to the website.</td><td>Same language as the AI code. It also creates live API docs at <code>/docs</code>, which helps a team agree on the API.</td></tr>
+      <tr><td>web3.py</td><td>Backend to blockchain connection</td><td>Sends signed transactions and reads events from the contract.</td><td>The standard Python library for this job.</td></tr>
+      <tr><td>PostgreSQL (SQLite while starting)</td><td>The off-chain database</td><td>Accounts, upload attempts, a cached copy of chain data so screens load fast.</td><td>Reliable and free. It is never the source of truth for approvals or amounts. The chain is.</td></tr>
+      <tr><td>PyJWT and bcrypt</td><td>Login</td><td>JWT tokens that carry the role. bcrypt hashes passwords.</td><td>Standard, well-known tools.</td></tr>
+
+      <tr><td class="grp" colspan="4">Frontend</td></tr>
+      <tr><td>React with TypeScript (built with Vite)</td><td>The web app</td><td>All five dashboards, in one app.</td><td>Reusable components. TypeScript catches mistakes early.</td></tr>
+      <tr><td>Tailwind CSS</td><td>Styling</td><td>Layout and look of all screens.</td><td>Fast to write and keeps the five dashboards consistent.</td></tr>
+      <tr><td>React Router</td><td>Moving between pages</td><td>Shows the right pages for the logged-in role.</td><td>The usual choice for React.</td></tr>
+      <tr><td>Ethers.js (optional, later)</td><td>Officers signing with their own wallets</td><td>Only needed in the stronger version. In the simple version the website never talks to the chain directly.</td><td>Skip it at first to keep things simple.</td></tr>
+
+      <tr><td class="grp" colspan="4">AI and document checks</td></tr>
+      <tr><td>EasyOCR (or Tesseract)</td><td>Reading text from scans</td><td>Pulls out income, attendance and marks.</td><td>No training needed. Works on photos and scans. Test on your own sample documents.</td></tr>
+      <tr><td>OpenCV and Pillow</td><td>Image handling and ELA</td><td>Opens images, checks for edited patches.</td><td>Common and well documented.</td></tr>
+      <tr><td>pypdf</td><td>PDF details check</td><td>Reads which program made or saved a PDF.</td><td>Simple and small.</td></tr>
+      <tr><td>scikit-learn (Isolation Forest)</td><td>Anomaly detection</td><td>Flags unusual applications for the Auditor.</td><td>Only needs small, generated data to demonstrate.</td></tr>
+      <tr><td>PyTorch (optional)</td><td>An image-tamper model</td><td>Only if there is time. A small pretrained model is fine-tuned on edited samples you make.</td><td>Pick one deep-learning library, not two.</td></tr>
+
+      <tr><td class="grp" colspan="4">Team tools</td></tr>
+      <tr><td>Docker and Docker Compose</td><td>Running everything together</td><td>Four Besu nodes, IPFS, the database and the backend start with one command.</td><td>Every teammate gets the same setup.</td></tr>
+      <tr><td>Git and GitHub</td><td>Sharing code</td><td>One repository, branches and pull requests.</td><td>Standard. Lets four people work at once.</td></tr>
+      <tr><td>Hardhat tests and pytest</td><td>Testing</td><td>Hardhat tests for the contract, pytest for the backend and AI code.</td><td>Best tool for each side.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What we are leaving out, and why</h3>
+  <ul>
+    <li><strong>Hyperledger Fabric.</strong> It needs certificate authorities, channels and a different contract style. Weeks of setup for no extra benefit here.</li>
+    <li><strong>Both TensorFlow and PyTorch.</strong> Use one. Or none, until the optional model.</li>
+    <li><strong>Public blockchains.</strong> They would let anyone join and would cost money per transaction. Our system needs approved organizations only.</li>
+  </ul>
+</section>
+
+<!-- ============ DATA ============ -->
+<section id="data">
+  <h2>What is stored where</h2>
+  <h3>One application on the blockchain</h3>
+  <ul>
+    <li>Application ID, version number, and student ID (not the name)</li>
+    <li>The scheme and academic year</li>
+    <li>A list of documents, each with its type and its own CID. A student does not get one fingerprint for everything. Each file has its own, so you can tell exactly which file changed.</li>
+    <li>The numbers the rules need: income, attendance %, marks %</li>
+    <li>Confirmations: College, University, Government. Each with the officer ID and time.</li>
+    <li>Status, hold flag and hold reason, rule result and reason code, and disbursement details</li>
+  </ul>
+  <div class="callout warn">
+    <strong>Privacy note</strong>
+    <p>Anything on a blockchain stays forever, so keep personal data off it. Names, emails, phone numbers and the files themselves stay off-chain. Files must be encrypted before they go into IPFS, because IPFS files can be read by anyone who has the CID unless you encrypt them or keep the IPFS network private. Income figures on the chain are a shortcut for the prototype. In a real system, you would store only "income check passed" style results, or use privacy techniques. Mention this as future work. Also use made-up documents for all testing.</p>
+  </div>
+</section>
+
+<!-- ============ TEAM ============ -->
+<section id="team">
+  <h2>Splitting the work among four</h2>
+  <p>Split by layer, so each person owns a clear part. Choose owners by interest. A layer has one owner but everyone reviews and helps.</p>
+
+  <div class="wide big"><table>
+    <thead><tr><th>Person</th><th>Owns</th><th>Learn first</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Person 1</strong><br>Blockchain</td><td>Smart contract, contract tests, the 4-node Besu network, deployment scripts, the ABI file.</td><td>Hashes and blockchains, Solidity basics (CryptoZombies is a good start), Hardhat docs.</td></tr>
+      <tr><td><strong>Person 2</strong><br>Backend and files</td><td>FastAPI, database, login and roles, IPFS, encryption, the chain client, Docker Compose glue.</td><td>FastAPI docs, web3.py, how IPFS and CIDs work.</td></tr>
+      <tr><td><strong>Person 3</strong><br>Frontend</td><td>The React app, five dashboards, API client, look and feel.</td><td>React with TypeScript, Tailwind, React Router.</td></tr>
+      <tr><td><strong>Person 4</strong><br>AI and documents</td><td>OCR, tamper checks, anomaly detection, the sample document set, the numbers for the report.</td><td>EasyOCR, OpenCV basics, scikit-learn Isolation Forest.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Working rules that save you pain</h3>
+  <ul>
+    <li><strong>Everyone reads the contract.</strong> You will all be asked about it in the viva, and it is the heart of the project.</li>
+    <li>Person 1 and Person 2 talk almost daily, because the contract and the backend must match exactly.</li>
+    <li>Person 4's work is the most uncertain. Whoever finishes early helps them.</li>
+    <li>One GitHub repository. One branch per feature. Every change goes through a pull request that at least one other person reviews. The main branch always runs.</li>
+    <li>A 30-minute demo every week. Each person shows one thing working, not slides.</li>
+    <li>Use mocks. Person 3 builds screens against fake API data while Person 2 builds the real one, so nobody waits.</li>
+    <li>If someone wants to change a contract function or API endpoint, update the shared list first and tell the others.</li>
+    <li>Write decisions in <code>docs/decisions.md</code> as they are made.</li>
+  </ul>
+
+  <h3>The agreements to make first: contract functions</h3>
+  <p>A draft to argue about in your first meeting. Person 1 keeps it up to date.</p>
+  <div class="wide"><table>
+    <thead><tr><th>Function</th><th>Who can call it</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>submitApplication</code></td><td>Backend, on behalf of the student</td><td>Stores student ID, CIDs, numbers and AI flag. Status Submitted, or On hold if flagged.</td></tr>
+      <tr><td><code>resubmitApplication</code></td><td>Backend, on behalf of the student</td><td>Creates a new version after a send-back and resets confirmations.</td></tr>
+      <tr><td><code>collegeConfirm</code>, <code>universityConfirm</code>, <code>governmentConfirm</code></td><td>Only that organization</td><td>Confirm or send back, with a reason and officer ID. The third confirmation triggers the rule check.</td></tr>
+      <tr><td><code>placeHold</code>, <code>clearHold</code></td><td>Auditor</td><td>Blocks or unblocks release. A reason is required.</td></tr>
+      <tr><td><code>releaseFunds</code></td><td>Government</td><td>Only when Eligible and not on hold. Reduces the virtual balance, sets Disbursed, writes an event.</td></tr>
+      <tr><td><code>setRules</code></td><td>Government</td><td>Sets income limit, minimum attendance and marks, and the amount. Recorded as an event.</td></tr>
+      <tr><td><code>getApplication</code>, <code>getHistory</code></td><td>Anyone with access</td><td>Read only.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The agreements to make first: API endpoints</h3>
+  <p>Person 2 keeps this list up to date. The live version appears at <code>/docs</code> once FastAPI is running.</p>
+  <div class="wide"><table>
+    <thead><tr><th>Request</th><th>Who</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>POST /auth/register</code></td><td>Student</td><td>Creates a student account.</td></tr>
+      <tr><td><code>POST /auth/login</code>, <code>GET /me</code></td><td>Everyone</td><td>Logs in and returns the role.</td></tr>
+      <tr><td><code>POST /documents/upload</code></td><td>Student</td><td>Runs OCR and tamper checks. Returns the numbers, warnings and whether the student must fix it.</td></tr>
+      <tr><td><code>POST /applications</code>, <code>POST /applications/{id}/resubmit</code></td><td>Student</td><td>Submits or resubmits.</td></tr>
+      <tr><td><code>GET /applications</code>, <code>GET /applications/{id}</code>, <code>GET /applications/{id}/history</code></td><td>By role</td><td>Lists or shows applications. Each role sees only what it should.</td></tr>
+      <tr><td><code>POST /applications/{id}/confirm</code></td><td>College, University, Government</td><td>Confirm or send back, with a reason.</td></tr>
+      <tr><td><code>POST /applications/{id}/hold</code>, <code>.../clear-hold</code></td><td>Auditor</td><td>Places or clears a hold, with a reason.</td></tr>
+      <tr><td><code>POST /applications/{id}/release</code></td><td>Government</td><td>Approves and releases funds.</td></tr>
+      <tr><td><code>POST /verify-file</code></td><td>Auditor (any role, if you like)</td><td>Hashes an uploaded file and compares it to the recorded CID.</td></tr>
+      <tr><td><code>GET /audit/flagged</code>, <code>GET /audit/activity</code></td><td>Auditor</td><td>Flagged list and activity monitor.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Also agree on: the status names (use the ones in "When something goes wrong"), and the JSON shape of an OCR result (for example <code>{"income": 180000, "attendance": 82, "marks": 78}</code>).</p>
+</section>
+
+<!-- ============ START ============ -->
+<section id="start">
+  <h2>Start here</h2>
+  <p>The first week is about agreeing on things and getting everyone's tools to run. No real features yet.</p>
+
+  <h3>Meeting 1: what to discuss, in this order</h3>
+  <ol>
+    <li><strong>Can everyone explain the project in two minutes?</strong> Walk through the workflow together on a whiteboard, once, with one fake student.</li>
+    <li><strong>The scheme rules, with numbers.</strong> Income limit, minimum attendance %, minimum marks %, the amount, and one payment per student per year or not. Write them down. The contract cannot be written without them.</li>
+    <li><strong>Documents and who confirms what.</strong> Income certificate, mark sheet, attendance certificate. Suggested: College confirms enrolment and attendance, University confirms marks, Government confirms income and gives final approval.</li>
+    <li><strong>The status names</strong> and what each means.</li>
+    <li><strong>Tech picks.</strong> Agree on the stack in this guide, or change it now, not in week six.</li>
+    <li><strong>Who owns what</strong> (the four layers), plus who keeps the contract list and API list.</li>
+    <li><strong>What is in the first demo and what is "if time allows".</strong> First demo: the happy path, one rejection, one flagged case. If time allows: the image-tamper model, officers signing with their own wallets. Not doing: real payments.</li>
+    <li><strong>Working rules.</strong> Git branches, pull requests, the weekly demo, where decisions get written.</li>
+    <li><strong>Ask your guide</strong> what has to be shown at the next review, and adjust the plan to that.</li>
+  </ol>
+
+  <h3>Set up on days 1 to 3</h3>
+  <ul class="check">
+    <li>Everyone installs Git, Node.js (LTS), Python 3.11 or newer, and Docker Desktop.</li>
+    <li>Create the GitHub repository with this structure, a README, and a <code>.gitignore</code>.</li>
+    <li>Add a <code>.env.example</code> file. Never commit private keys, passwords or real <code>.env</code> files.</li>
+    <li>Person 1: a Hardhat project that compiles a tiny contract with one function and has one passing test.</li>
+    <li>Person 2: a FastAPI app that returns <code>{"status": "ok"}</code> at <code>/health</code> and shows the docs page at <code>/docs</code>.</li>
+    <li>Person 3: a React and TypeScript app with Tailwind that shows a login page, and shows a different page for a hard-coded role.</li>
+    <li>Person 4: a Python script that reads the text from one sample image with EasyOCR and prints it.</li>
+    <li>Together: run <code>docker compose up</code> with IPFS. Add a file and note its CID. Add the same file again and get the same CID. Change one character and get a different CID. That is the fingerprint idea, live.</li>
+    <li>Make 5 to 10 fake sample documents of each type (never real student data), and put them in <code>sample-docs/</code>.</li>
+  </ul>
+
+  <pre><code>scholar-chain/
+  contracts/    Solidity code, Hardhat config, tests   (Person 1)
+  network/      Besu node configs, docker-compose      (Person 1)
+  backend/      FastAPI app, database, chain client    (Person 2)
+  frontend/     React + TypeScript app                 (Person 3)
+  ai/           OCR, tamper checks, anomaly detection  (Person 4)
+  sample-docs/  made-up certificates for testing
+  docs/         decisions.md, API list, contract list, report</code></pre>
+
+  <div class="callout">
+    <strong>End of the first week</strong>
+    <p>Every person has shown their hello-world running, the rules and statuses are written down, and the contract list and API list exist (even if rough). Then start Phase 1 below.</p>
+  </div>
+</section>
+
+<!-- ============ BUILD ============ -->
+<section id="build">
+  <h2>Steps to build it</h2>
+  <p>Build the smallest working version first, then add layers. The weeks are a guide for about twelve weeks after setup. Stretch or squeeze them to your real deadline, but keep the order.</p>
+
+  <h3>The order and what "done" means</h3>
+  <ol>
+    <li><strong>Core contract, fake backend, first screens (weeks 2 to 4).</strong> Done when a Hardhat test runs the whole happy path (submit, three confirmations, rule check, release) and calls from the wrong role fail. The student form and status timeline work on fake API data. OCR returns numbers for the sample documents.</li>
+    <li><strong>Connect the pieces (weeks 4 to 6).</strong> Done when a student submits on the website, three officers confirm on their dashboards, and the status changes on screen. The data really goes through the contract.</li>
+    <li><strong>Files and IPFS (weeks 6 to 8).</strong> Done when an uploaded file is encrypted and stored, its CID is on the chain, and an officer opens the file from that CID with a "matches record" badge.</li>
+    <li><strong>Real 4-node network, Auditor tools, stronger AI (weeks 8 to 10).</strong> Done when the same demo runs on four Besu nodes, stopping one node does not stop the network, flagged applications start On hold, and the Auditor can clear them.</li>
+    <li><strong>Test and polish (weeks 10 to 11).</strong> Done when the security tests pass, the screens have proper empty and error states, and the demo runs from a clean start with a single script.</li>
+    <li><strong>Demo, report, slides (week 12).</strong> Freeze the code a few days before, and rehearse.</li>
+  </ol>
+
+  <h3>Who does what, phase by phase</h3>
+  <div class="wide big"><table>
+    <thead><tr><th>Phase</th><th>Person 1: Blockchain</th><th>Person 2: Backend and files</th><th>Person 3: Frontend</th><th>Person 4: AI</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Core</strong></td>
+        <td>Write the contract (roles, application, statuses, confirmations, rule check, hold, release, events) and Hardhat tests.</td>
+        <td>FastAPI project, database, register and login with roles. All endpoints return fake data.</td>
+        <td>React project, routes, login, one layout per role, student form and timeline on fake data.</td>
+        <td>OCR on the sample documents to JSON. Metadata and consistency checks. Build the sample document set.</td></tr>
+      <tr><td><strong>2. Connect</strong></td>
+        <td>Deploy to the local Hardhat chain. Give Person 2 the ABI. Fix bugs found in integration.</td>
+        <td>Replace fake data with real contract calls. Add the event listener. The upload endpoint calls the AI checks.</td>
+        <td>College, University and Government screens: queue, detail, confirm and send back.</td>
+        <td>Make the AI checks a module the backend calls. Two result levels (fix or flag). Duplicate-file check.</td></tr>
+      <tr><td><strong>3. Files</strong></td>
+        <td>Store a CID per document. Tests for several documents and for resubmission versions.</td>
+        <td>IPFS in Docker Compose. Encrypt before upload, save the CID, download, decrypt and compare hashes.</td>
+        <td>Document viewer for officers, "matches record" badge, upload progress and error states.</td>
+        <td>Anomaly detection (Isolation Forest) on made-up applications. Send the flag so the contract sets a hold.</td></tr>
+      <tr><td><strong>4. Network and Auditor</strong></td>
+        <td>Four-node Besu network (QBFT) with Docker Compose. One key per organization. Deploy the contract there.</td>
+        <td>Point the backend at the network. One signing key per organization. Put the officer ID in every transaction.</td>
+        <td>Auditor screens: flagged list, hold and clear, activity monitor, verify a file, history.</td>
+        <td>Optional: the image-tamper model, with accuracy measured and its limits written down.</td></tr>
+      <tr><td><strong>5. Test and polish</strong></td>
+        <td>Security tests: wrong role fails, double release fails, a hold blocks release. Stop one node and check.</td>
+        <td>End-to-end tests. Setup script that creates the officer accounts. Clear error messages.</td>
+        <td>Empty and error states, mobile check, consistent status names.</td>
+        <td>Demo data set. Numbers for the report: how many fakes caught, how many missed.</td></tr>
+      <tr><td><strong>6. Demo</strong></td>
+        <td colspan="4">Everyone: rehearse the demo, write the report, make the slides. Freeze the code first.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ DEMO ============ -->
+<section id="demo">
+  <h2>Demo and finish line</h2>
+  <p>Plan your demo early. It tells you what has to work. Five short scenes are enough:</p>
+  <ol>
+    <li><strong>Happy path.</strong> A student uploads good documents. Three officers confirm. The contract marks Eligible. Government releases the funds. Show the history.</li>
+    <li><strong>Suspicious document.</strong> Upload an edited certificate. The AI flags it, the application starts On hold, the Auditor reviews it, and release is blocked until the hold is cleared.</li>
+    <li><strong>Rule failure.</strong> A student with an income over the limit gets Rejected with <code>INCOME_TOO_HIGH</code>.</li>
+    <li><strong>Tamper attempt.</strong> Change one stored file. "Verify a file" reports no match. Then call a role-restricted function from the wrong account. The contract refuses.</li>
+    <li><strong>Shared record.</strong> Show that the four nodes hold the same history, and that one stopped node does not stop the network.</li>
+  </ol>
+  <h3>The first version is finished when</h3>
+  <ul class="check">
+    <li>All five roles can log in and see their own dashboard.</li>
+    <li>The happy path, one rejection and one flagged case all work end to end.</li>
+    <li>Files are encrypted, stored in IPFS, and their CIDs are on the chain.</li>
+    <li>The network runs on four nodes started with one command.</li>
+    <li>Tests exist for the contract and for the backend.</li>
+    <li>The report states the limits honestly (see below).</li>
+  </ul>
+</section>
+
+<!-- ============ CAREFUL ============ -->
+<section id="careful">
+  <h2>Say these carefully</h2>
+  <p>Examiners will push on these points. Being precise makes the project sound stronger, not weaker.</p>
+  <div class="wide"><table>
+    <thead><tr><th>Instead of</th><th>Say</th></tr></thead>
+    <tbody>
+      <tr><td>"It removes all human backdoors."</td><td>"It reduces silent tampering. Whoever controls the contract's admin keys, or the AI's decisions, still has power, so we add roles, holds and an Auditor."</td></tr>
+      <tr><td>"The records are always true."</td><td>"Records cannot be changed unnoticed after they are entered. Truth at entry comes from the AI checks and from confirmations by the issuing organizations."</td></tr>
+      <tr><td>"Transactions are instant."</td><td>"Blocks become final within seconds once three of the four validators sign."</td></tr>
+      <tr><td>"It is fully decentralized."</td><td>"It is shared among four known organizations. That is the point of a permissioned network."</td></tr>
+      <tr><td>"The AI catches forgeries."</td><td>"The AI flags suspicious documents for a human to review. A skilled forger can still get through, so checking documents against the issuer is future work."</td></tr>
+      <tr><td>"It pays students."</td><td>"It simulates the release with a virtual balance and an event. A real system would pass that event to the bank's DBT system."</td></tr>
+      <tr><td>"Officers sign their own actions."</td><td>"In this version the backend signs for each organization after checking login and role. Officers signing with their own wallets is future work. Until then the backend is a point of trust, which is why the officer's ID is stored in every transaction."</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>Scholar Chain project guide. All names, amounts and limits in the sketches are made-up examples. Decide the real rules in your first meeting.</footer>
+</main>
+</div>
+
+<script>
+(function () {
+  var toc = document.getElementById('toc');
+  if (toc && window.matchMedia && window.matchMedia('(max-width: 999px)').matches) {
+    toc.removeAttribute('open');
+  }
+})();
+</script>
+</body>
+</html>
